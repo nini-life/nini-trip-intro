@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>我們的旅遊行程總覽</title>
+  <style>
+    :root {
+      --bg-color: #f6f7f9;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-sub: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 20px 0 10px 4px;
+    }
+
+    .trip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .trip-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .trip-card:active {
+      transform: scale(0.98);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    /* 規劃中：不可點擊樣式 */
+    .trip-card.disabled {
+      background-color: #f9fafb;
+      opacity: 0.7;
+      cursor: default;
+      box-shadow: none;
+      pointer-events: none;
+    }
+
+    .trip-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .trip-icon {
+      font-size: 1.8rem;
+      width: 46px;
+      height: 46px;
+      background-color: #f3f4f6;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trip-info h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .trip-date {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    .trip-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    /* 已定案 / 已完成規劃（綠色） */
+    .badge-ready {
+      background-color: #dcfce7;
+      color: #15803d;
+    }
+
+    /* 規劃中（黃橘色） */
+    .badge-planning {
+      background-color: #fef3c7;
+      color: #b45309;
+    }
+
+    /* 歷史紀錄 / 已結束（灰色） */
+    .badge-done {
+      background-color: #f3f4f6;
+      color: #6b7280;
+    }
+
+    .arrow {
+      color: #9ca3af;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>✈️ 旅遊行程總覽</h1>
+      <p>點擊卡片即可查看各趟旅程的詳細資訊</p>
+    </header>
+
+    <!-- 即將出發區塊 -->
+    <div class="section-title">即將出發</div>
+    <div class="trip-list">
+
+      <!-- 已完成規劃：可點擊 -->
+      <a href="./macau-hk/" class="trip-card">
+        <div class="trip-left">
+          <div class="trip-icon">🇲🇴</div>
+          <div class="trip-info">
+            <h2>澳門・香港・2027</h2>
+            <div class="trip-date">2027/02/25 – 03/02（6天5夜）</div>
+          </div>
+        </div>
+        <div class="trip-right">
+          <span class="badge badge-ready">已定案</span>
+          <span class="arrow">›</span>
+        </div>
+      </a>
+
+      <!-- 規劃中：不可點擊（div + disabled + 無箭頭） -->
+      <div class="trip-card disabled">
+        <div class="trip-left">
+          <div class="trip-icon">🇯🇵</div>
+          <div class="trip-info">
+            <h2>沖繩・2027</h2>
+            <div class="trip-date">2027/04/07 – 04/11（5天4夜）</div>
+          </div>
+        </div>
+        <div class="trip-right">
+          <span class="badge badge-planning">規劃中</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 歷史紀錄區塊 -->
+    <div class="section-title">歷史紀錄</div>
+    <div class="trip-list">
+
+      <!--<a href="./kansai/" class="trip-card">-->
+      <!--  <div class="trip-left">-->
+      <!--    <div class="trip-icon">⛩️</div>-->
+      <!--    <div class="trip-info">-->
+      <!--      <h2>日本關西</h2>-->
+      <!--      <div class="trip-date">2026/05</div>-->
+      <!--    </div>-->
+      <!--  </div>-->
+      <!--  <div class="trip-right">-->
+      <!--    <span class="badge badge-done">已結束</span>-->
+      <!--    <span class="arrow">›</span>-->
+      <!--  </div>-->
+      <!--</a>-->
+
+    </div>
+
+    <footer>
+      建議加入手機主畫面，隨時查看最方便
+    </footer>
+  </div>
+</body>
+</html>
